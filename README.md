@@ -54,12 +54,12 @@ Ensure `.env` matches your local MySQL 8.0 instance (`digital_library` on `127.0
 ```env
 MYSQL_HOST=127.0.0.1
 MYSQL_PORT=3306
-MYSQL_USER=root
-MYSQL_PASSWORD=
+MYSQL_USER=your_mysql_user
+MYSQL_PASSWORD=your_mysql_password
 MYSQL_DATABASE=digital_library
 
 PORT=4000
-JWT_SECRET=lillyphoria-local-dev-secret-change-before-production
+JWT_SECRET=replace_with_random_secret
 CORS_ORIGIN=http://localhost:5173
 VITE_API_PROXY_TARGET=http://127.0.0.1:4000
 ```

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Debug Modal Pointer Events</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/framer-motion@11.0.0/dist/framer-motion.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body style="background:#EBDCF7; font-family: 'Plus Jakarta Sans', sans-serif;">
+  <div id="debug-output" style="position:fixed; top:20px; left:20px; background:white; padding:15px; z-index:9999; font-family:monospace;"></div>
+  
+  <script>
+    const modal = document.createElement('div');
+    modal.style.position = 'fixed';
+    modal.style.left = '0';
+    modal.style.top = '0';
+    modal.style.width = '100%';
+    modal.style.height = '100%';
+    modal.style.zIndex = '50';
+    modal.style.perspective = '1800px';
+    modal.style.overflow = 'hidden';
+    document.body.appendChild(modal);
+    
+    // Backdrop
+    const backdrop = document.createElement('div');
+    backdrop.style.position = 'absolute';
+    backdrop.style.left = '0';
+    backdrop.style.top = '0';
+    backdrop.style.width = '100%';
+    backdrop.style.height = '100%';
+    backdrop.style.zIndex = '0';
+    backdrop.style.background = 'rgba(48,36,63,0.75)';
+    backdrop.style.pointerEvents = 'auto';
+    modal.appendChild(backdrop);
+    
+    // 3D Book Volume Container
+    const bookContainer = document.createElement('div');
+    bookContainer.style.position = 'fixed';
+    bookContainer.style.left = '0';
+    bookContainer.style.top = '0';
+    bookContainer.style.width = '720px';
+    bookContainer.style.height = '600px';
+    bookContainer.style.zIndex = '10';
+    bookContainer.style.pointerEvents = 'auto';
+    bookContainer.style.transformStyle = 'preserve-3d';
+    modal.appendChild(bookContainer);
+    
+    // Right Page
+    const rightPage = document.createElement('div');
+    rightPage.style.position = 'relative';
+    rightPage.style.left = '0';
+    rightPage.style.top = '0';
+    rightPage.style.width = '50%';
+    rightPage.style.height = '100%';
+    rightPage.style.zIndex = '30';
+    rightPage.style.pointerEvents = 'auto';
+    rightPage.style.height = '500px';
+    rightPage.style.background = '#FCF7FD';
+    rightPage.style.borderRadius = '12px 0 0 12px';
+    rightPage.style.border = '1px solid #B68ADB';
+    rightPage.style.transform = 'translateZ(-1px)';
+    bookContainer.appendChild(rightPage);
+    
+    // Right Reading Page Content
+    const pageContent = document.createElement('div');
+    pageContent.style.position = 'relative';
+    pageContent.style.left = '0';
+    pageContent.style.top = '0';
+    pageContent.style.width = '100%';
+    pageContent.style.height = '100%';
+    pageContent.style.zIndex = '40';
+    pageContent.style.pointerEvents = 'auto';
+    pageContent.style.height = '100%';
+    pageContent.style.overflow = 'auto';
+    pageContent.style.padding = '20px 24px';
+    rightPage.appendChild(pageContent);
+    
+    // Borrow button
+    const borrowBtn = document.createElement('button');
+    borrowBtn.style.width = '100%';
+    borrowBtn.style.margin = '10px 0';
+    borrowBtn.style.padding = '12px';
+    borrowBtn.style.background = '#9065BB';
+    borrowBtn.style.color = 'white';
+    borrowBtn.style.border = 'none';
+    borrowBtn.style.borderRadius = '8px';
+    borrowBtn.style.cursor = 'pointer';
+    borrowBtn.style.fontFamily = 'inherit';
+    borrowBtn.style.fontSize = '0.875rem';
+    borrowBtn.style.fontWeight = '500';
+    borrowBtn.textContent = 'Request to Borrow';
+    pageContent.appendChild(borrowBtn);
+    
+    // Due date input
+    const dueInput = document.createElement('input');
+    dueInput.style.width = '100%';
+    dueInput.style.padding = '10px';
+    dueInput.style.margin = '12px 0';
+    dueInput.style.border = '1px solid #9065BB';
+    dueInput.style.borderRadius = '8px';
+    dueInput.style.boxSizing = 'border-box';
+    dueInput.value = '2026-12-20';
+    pageContent.appendChild(dueInput);
+    
+    // Full details link
+    const detailsLink = document.createElement('a');
+    detailsLink.style.display = 'inline-flex';
+    detailsLink.style.alignItems = 'center';
+    detailsLink.style.gap = '5px';
+    detailsLink.style.color = '#62427F';
+    detailsLink.style.fontSize = '0.75rem';
+    detailsLink.style.fontWeight = '600';
+    detailsLink.style.textDecoration = 'none';
+    detailsLink.href = '#';
+    const icon = document.createElement('span');
+    icon.style.width = '12px';
+    icon.style.height = '12px';
+    detailsLink.appendChild(icon);
+    detailsLink.appendChild(document.createTextNode(' Full page details'));
+    pageContent.appendChild(detailsLink);
+    
+    // Close button
+    const closeBtn = document.createElement('button');
+    closeBtn.style.position = 'absolute';
+    closeBtn.style.top = '16px';
+    closeBtn.style.right = '16px';
+    closeBtn.style.width = '32px';
+    closeBtn.style.height = '32px';
+    closeBtn.style.background = '#F6EAFB';
+    closeBtn.style.border = '1px solid #B68ADB';
+    closeBtn.style.borderRadius = '50%';
+    closeBtn.style.cursor = 'pointer';
+    closeBtn.style.display = 'flex';
+    closeBtn.style.alignItems = 'center';
+    closeBtn.style.justifyContent = 'center';
+    closeBtn.style.fontFamily = 'inherit';
+    closeBtn.style.fontSize = '1rem';
+    closeBtn.textContent = 'X';
+    modal.appendChild(closeBtn);
+    
+    // Debug: Check element from point
+    modal.addEventListener('click', (e) => {
+      const output = document.getElementById('debug-output');
+      const hit = document.elementFromPoint(e.clientX, e.clientY);
+      output.innerHTML = '<strong>Click at:</strong> (' + e.clientX + ', ' + e.clientY + ')<br>' +
+        '<strong>Target element:</strong> ' + hit.tagName + '<br>' +
+        '<strong>Target class:</strong> ' + (hit.className || 'none') + '<br>' +
+        '<strong>pointer-events computed:</strong> ' + (window.getComputedStyle(hit).pointerEvents || 'none') + '<br>' +
+        '<strong>parent pointer-events:</strong> ' + (window.getComputedStyle(hit.parentElement).pointerEvents || 'none') + '<br>' +
+        '<strong>grandparent pointer-events:</strong> ' + (window.getComputedStyle(hit.parentElement.parentElement).pointerEvents || 'none') + '<br><br>' + output.innerHTML;
+    });
+    
+    // Hover debug for borrow button
+    borrowBtn.addEventListener('mouseover', (e) => {
+      const output = document.getElementById('debug-output');
+      const hit = document.elementFromPoint(e.clientX, e.clientY);
+      output.innerHTML += '<strong>borrowBtn mouseover at:</strong> (' + e.clientX + ', ' + e.clientY + ')<br>' +
+        '<strong>Target element:</strong> ' + hit.tagName + '<br>' +
+        '<strong>Target class:</strong> ' + (hit.className || 'none') + '<br>' +
+        '<strong>pointer-events:</strong> ' + (window.getComputedStyle(hit).pointerEvents || 'none') + '<br><br>' + output.innerHTML;
+    });
+    
+    // Hover debug for due input
+    dueInput.addEventListener('mouseover', (e) => {
+      const output = document.getElementById('debug-output');
+      const hit = document.elementFromPoint(e.clientX, e.clientY);
+      output.innerHTML += '<strong>dueInput mouseover at:</strong> (' + e.clientX + ', ' + e.clientY + ')<br>' +
+        '<strong>Target element:</strong> ' + hit.tagName + '<br>' +
+        '<strong>Target class:</strong> ' + (hit.className || 'none') + '<br>' +
+        '<strong>pointer-events:</strong> ' + (window.getComputedStyle(hit).pointerEvents || 'none') + '<br><br>' + output.innerHTML;
+    });
+    
+    // Hover debug for details link
+    detailsLink.addEventListener('mouseover', (e) => {
+      const output = document.getElementById('debug-output');
+      const hit = document.elementFromPoint(e.clientX, e.clientY);
+      output.innerHTML += '<strong>detailsLink mouseover at:</strong> (' + e.clientX + ', ' + e.clientY + ')<br>' +
+        '<strong>Target element:</strong> ' + hit.tagName + '<br>' +
+        '<strong>Target class:</strong> ' + (hit.className || 'none') + '<br>' +
+        '<strong>pointer-events:</strong> ' + (window.getComputedStyle(hit).pointerEvents || 'none') + '<br><br>' + output.innerHTML;
+    });
+    
+    // Hover debug for close button
+    closeBtn.addEventListener('mouseover', (e) => {
+      const output = document.getElementById('debug-output');
+      const hit = document.elementFromPoint(e.clientX, e.clientY);
+      output.innerHTML += '<strong>closeBtn mouseover at:</strong> (' + e.clientX + ', ' + e.clientY + ')<br>' +
+        '<strong>Target element:</strong> ' + hit.tagName + '<br>' +
+        '<strong>Target class:</strong> ' + (hit.className || 'none') + '<br>' +
+        '<strong>pointer-events:</strong> ' + (window.getComputedStyle(hit).pointerEvents || 'none') + '<br><br>' + output.innerHTML;
+    });
+  </script>
+  
+  <div id="debug-output" style="margin-top:80px; height:400px; overflow:auto;"></div>
+</body>
+</html>

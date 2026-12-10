@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 440" fill="none">
+  <defs>
+    <linearGradient id="bg-goth" x1="0" y1="0" x2="320" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1629" />
+      <stop offset="50%" stop-color="#30243F" />
+      <stop offset="100%" stop-color="#533770" />
+    </linearGradient>
+  </defs>
+  <rect width="320" height="440" fill="url(#bg-goth)" />
+  <rect x="20" y="20" width="280" height="400" rx="6" stroke="#B68ADB" stroke-opacity="0.55" stroke-width="1.5" />
+  <path d="M160 108C198 134 218 168 218 218V278H102V218C102 168 122 134 160 108Z" stroke="#C69BE8" stroke-width="1.5" fill="#9065BB" fill-opacity="0.16" />
+  <path d="M160 132C184 152 196 178 196 218V258H124V218C124 178 136 152 160 132Z" stroke="#F0CDEB" stroke-opacity="0.65" stroke-width="1" />
+  <path d="M160 162L173 195L160 228L147 195Z" fill="#F0CDEB" fill-opacity="0.85" />
+  <line x1="64" y1="336" x2="256" y2="336" stroke="#B68ADB" stroke-opacity="0.5" stroke-width="1" />
+  <text x="160" y="368" text-anchor="middle" fill="#F0CDEB" font-family="Georgia, serif" font-size="14" letter-spacing="4">NOCTURNAL ARCHIVE</text>
+</svg>

@@ -1,0 +1,132 @@
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/700.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #9884B7;
+  --color-secondary: #D8AFDC;
+  --color-accent: #B7A5D3;
+  --color-background: #F7EAF7;
+  --color-surface: #FCF7FD;
+  --color-text: #303242;
+  --color-deep-purple: #595279;
+  --color-dark-surface: #282639;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(ellipse 68% 44% at 90% 0%, rgba(216, 175, 220, 0.34), transparent 68%),
+      radial-gradient(ellipse 55% 38% at 8% 100%, rgba(183, 165, 211, 0.28), transparent 72%);
+    background-attachment: fixed;
+    color: var(--color-text);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-display);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-deep-purple);
+    outline-offset: 2px;
+  }
+}
+
+.dark-panel *:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.paper-folio {
+  background-color: #FCF7FD;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(247, 234, 247, 0.5) 0%, rgba(252, 247, 253, 0) 28%, rgba(230, 197, 230, 0.14) 100%);
+}
+
+.book-volume-shadow {
+  box-shadow:
+    0 24px 48px -16px rgba(40, 38, 57, 0.48),
+    0 6px 14px -6px rgba(40, 38, 57, 0.24);
+}
+
+.book-spine-crease {
+  background: linear-gradient(90deg,
+      rgba(40, 38, 57, 0.44) 0%,
+      rgba(74, 69, 102, 0.15) 38%,
+      rgba(252, 247, 253, 0.14) 60%,
+      transparent 100%);
+}
+
+@keyframes subtle-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-enter {
+  animation: subtle-rise 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes book-leaf-turn {
+
+  0%,
+  100% {
+    transform: rotateY(0deg);
+    opacity: 0.9;
+  }
+
+  50% {
+    transform: rotateY(-165deg);
+    opacity: 0.45;
+  }
+}
+
+.animate-book-loader-leaf {
+  transform-origin: left center;
+  animation: book-leaf-turn 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-panel-enter,
+  .animate-book-loader-leaf {
+    animation: none;
+  }
+}

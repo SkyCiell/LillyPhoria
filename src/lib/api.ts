@@ -1,3 +1,5 @@
+import { getSupabaseClient, isSupabaseMode } from './supabase';
+
 export function getErrorMessage(
   error: unknown,
   fallback = 'An unexpected error occurred.'
@@ -65,6 +67,38 @@ export interface HealthCheckResponse {
 }
 
 export async function checkBackendHealth(): Promise<HealthCheckResponse> {
+  if (isSupabaseMode) {
+    try {
+      const sb = getSupabaseClient();
+      const { error } = await sb.from('book_types').select('id').limit(1);
+      if (error) {
+        return {
+          ok: false,
+          configured: true,
+          connected: true,
+          schemaReady: false,
+          message:
+            'Supabase connected, but database schema is not initialized yet. Run database/supabase_schema.sql in your Supabase SQL Editor.',
+        };
+      }
+      return {
+        ok: true,
+        configured: true,
+        connected: true,
+        schemaReady: true,
+        message: 'Connected to Supabase backend.',
+      };
+    } catch {
+      return {
+        ok: false,
+        configured: true,
+        connected: false,
+        schemaReady: false,
+        message: 'Could not connect to Supabase.',
+      };
+    }
+  }
+
   try {
     const response = await fetch('/api/health', { credentials: 'include' });
     const data = (await response.json()) as Partial<HealthCheckResponse>;

@@ -50,7 +50,7 @@ export function createApp() {
 const isEntryPoint =
   process.argv[1]?.endsWith('index.ts') || process.argv[1]?.endsWith('index.js');
 
-if (isEntryPoint) {
+if (isEntryPoint && !process.env.VERCEL) {
   const app = createApp();
   app.listen(env.port, () => {
     console.log(

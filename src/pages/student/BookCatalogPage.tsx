@@ -10,6 +10,7 @@ import {
   type SelectedBookPayload,
 } from '../../components/books/InteractiveBookModal';
 import { PhysicalBookVolume } from '../../components/books/PhysicalBookVolume';
+import { FormatBookSelector } from '../../components/books/FormatBookSelector';
 import { Button } from '../../components/ui/Button';
 import { Pagination } from '../../components/ui/Pagination';
 import { SelectDropdown } from '../../components/ui/SelectDropdown';
@@ -147,50 +148,15 @@ export function BookCatalogPage() {
         </p>
       </header>
 
-      {/* Format Shelf Tabs */}
-      {bookTypes.length > 0 ? (
-        <div
-          role="tablist"
-          aria-label="Filter by book format"
-          className="flex flex-wrap items-center gap-2"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={typeId === 'all'}
-            onClick={() => {
-              setTypeId('all');
-              setPage(1);
-            }}
-            className={`rounded-sm border px-3 py-1.5 text-xs font-semibold transition-colors ${
-              typeId === 'all'
-                ? 'border-[#303242] bg-[#303242] text-[#FCF7FD]'
-                : 'border-[#9884B7]/35 bg-[#FCF7FD] text-[#303242] hover:bg-[#EFE1F4]'
-            }`}
-          >
-            All Formats
-          </button>
-          {bookTypes.map((bt) => (
-            <button
-              key={bt.id}
-              type="button"
-              role="tab"
-              aria-selected={typeId === bt.id}
-              onClick={() => {
-                setTypeId(bt.id);
-                setPage(1);
-              }}
-              className={`rounded-sm border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                typeId === bt.id
-                  ? 'border-[#303242] bg-[#303242] text-[#FCF7FD]'
-                  : 'border-[#9884B7]/35 bg-[#FCF7FD] text-[#303242] hover:bg-[#EFE1F4]'
-              }`}
-            >
-              {bt.name}
-            </button>
-          ))}
-        </div>
-      ) : null}
+      {/* Open Miniature Book Format Selector */}
+      <FormatBookSelector
+        bookTypes={bookTypes}
+        selectedTypeId={typeId}
+        onSelectType={(nextTypeId) => {
+          setTypeId(nextTypeId);
+          setPage(1);
+        }}
+      />
 
       <section
         aria-label="Catalog filters"

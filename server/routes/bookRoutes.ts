@@ -10,7 +10,9 @@ import { requireAdmin, requireAuth } from '../middleware/auth.js';
 
 export const bookRouter = Router();
 
-const UPLOAD_DIR = path.resolve(process.cwd(), 'uploads/covers');
+const UPLOAD_DIR = process.env.VERCEL
+  ? '/tmp/uploads/covers'
+  : path.resolve(process.cwd(), 'uploads/covers');
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const ALLOWED_MIME_EXT: Record<string, string> = {

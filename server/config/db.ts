@@ -16,6 +16,9 @@ export function getPool(): Pool {
       user: env.mysqlUser,
       password: env.mysqlPassword,
       database: env.mysqlDatabase,
+      ...(process.env.MYSQL_SSL === 'true'
+        ? { ssl: { rejectUnauthorized: true } }
+        : {}),
       waitForConnections: true,
       connectionLimit: 10,
       queueLimit: 0,
